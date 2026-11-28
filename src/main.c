@@ -1,4 +1,5 @@
 #include "raylib.h"
+#include "sprite.h"
 #include "dog.h"
 
 int main(void) {

@@ -3,6 +3,6 @@
 
 #include "raylib.h"
 
-void drawSprite(const int sprite, int posX, int posY, int escala, Color color);
+void drawSprite(const int sprite[16][16], int posX, int posY, int escala, Color color);
 
 #endif

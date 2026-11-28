@@ -8,7 +8,7 @@ typedef struct {
     int y;
     int scale;
     Color color;
-    const int (*sprite);
+    const int (*sprite)[16];
 } Dog;
 
 void initDog(Dog *d, int x, int y, int scale, Color color);
