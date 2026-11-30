@@ -1,8 +1,6 @@
 #include "raylib.h"
+#include "screen.h"
 #include "dog.h"
-
-#define VIRTUAL_WIDTH  800
-#define VIRTUAL_HEIGHT 360
 
 int main(void) {
     SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_VSYNC_HINT);
@@ -21,23 +19,13 @@ int main(void) {
     Dog perro;
     initDog(&perro, posDogX, posDogY, pixelLCD);
 
+    ScreenViewport viewport = { 0 };
+
     while (!WindowShouldClose()) {
-        float scaleX = (float)GetScreenWidth() / VIRTUAL_WIDTH;
-        float scaleY = (float)GetScreenHeight() / VIRTUAL_HEIGHT;
-        float scale = (scaleX < scaleY) ? scaleX : scaleY;
+        updateScreenViewport(&viewport);
+        Vector2 virtualMouse = getVirtualMouse(&viewport);
 
-        int renderWidth  = (int)(VIRTUAL_WIDTH * scale);
-        int renderHeight = (int)(VIRTUAL_HEIGHT * scale);
-        int offsetX = (GetScreenWidth() - renderWidth) / 2;
-        int offsetY = (GetScreenHeight() - renderHeight) / 2;
-
-        Vector2 rawMouse = GetMousePosition();
-        Vector2 virtualMouse = {
-            (rawMouse.x - offsetX) / scale,
-            (rawMouse.y - offsetY) / scale
-        };
-
-        if(isEntityClicked(&perro.entity, virtualMouse)) {
+        if (isEntityClicked(&perro.entity, virtualMouse)) {
             perro.entity.pos.x += 10;
         }
 
@@ -50,7 +38,12 @@ int main(void) {
             ClearBackground(BLACK);
 
             Rectangle sourceRec = { 0.0f, 0.0f, (float)VIRTUAL_WIDTH, (float)-VIRTUAL_HEIGHT };
-            Rectangle destRec   = { (float)offsetX, (float)offsetY, (float)renderWidth, (float)renderHeight };
+            Rectangle destRec   = {
+                (float)viewport.offsetX,
+                (float)viewport.offsetY,
+                (float)viewport.renderWidth,
+                (float)viewport.renderHeight
+            };
 
             DrawTexturePro(target.texture, sourceRec, destRec, (Vector2){ 0, 0 }, 0.0f, WHITE);
         EndDrawing();
