@@ -1,15 +1,15 @@
 #include "sprite.h"
 
-void drawSprite(const int sprite[16][16], int posX, int posY, int escala, Color color) {
-    for (int fila = 0; fila < 16; fila++) {
-        for (int col = 0; col < 16; col++) {
-            if (sprite[fila][col] == 1) {
+void drawSprite(const Sprite *s) {
+    for (int fila = 0; fila < SPRITE_SIZE; fila++) {
+        for (int col = 0; col < SPRITE_SIZE; col++) {
+            if ((*s->pixels)[fila][col] == 1) {
                 DrawRectangle(
-                    posX + (col * escala),
-                    posY + (fila * escala),
-                    escala,
-                    escala,
-                    color
+                    s->x + (col * PIXEL_SCALE),
+                    s->y + (fila * PIXEL_SCALE),
+                    PIXEL_SCALE,
+                    PIXEL_SCALE,
+                    s->color
                 );
             }
         }

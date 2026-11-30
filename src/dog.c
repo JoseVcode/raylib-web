@@ -1,6 +1,6 @@
 #include "dog.h"
 
-static const int spriteInitial[16][16] = {
+static const SpritePixels spriteInitial = {
     {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
     {0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0},
     {0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0},
@@ -19,10 +19,9 @@ static const int spriteInitial[16][16] = {
     {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}
 };
 
-void initDog(Dog *d, int x, int y, int scale, Color color) {
-    d->x = x;
-    d->y = y;
-    d->scale = scale;
-    d->color = color;
-    d->sprite = spriteInitial;
+void initDog(Dog *d, int x, int y, Color color) {
+    d->sprite.x = x;
+    d->sprite.y = y;
+    d->sprite.color = color;
+    d->sprite.pixels = &spriteInitial;
 }

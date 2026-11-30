@@ -16,12 +16,11 @@ int main(void) {
     Color fondoLCD = { 155, 188, 15, 255 };
     Color pixelLCD = { 15, 56, 15, 255 };
 
-    int escala = 4;
-    int posX = (VIRTUAL_WIDTH - (16 * escala)) / 2;
-    int posY = (VIRTUAL_HEIGHT - (16 * escala)) / 2;
+    int posDogX = (VIRTUAL_WIDTH - TILE_SIZE) / 2;
+    int posDogY = (VIRTUAL_HEIGHT - TILE_SIZE) / 2;
 
     Dog perro;
-    initDog(&perro, posX, posY, escala, pixelLCD);
+    initDog(&perro, posDogX, posDogY, pixelLCD);
 
     while (!WindowShouldClose()) {
         float scaleX = (float)GetScreenWidth() / VIRTUAL_WIDTH;
@@ -35,7 +34,7 @@ int main(void) {
 
         BeginTextureMode(target);
             ClearBackground(fondoLCD);
-            drawSprite(perro.sprite, perro.x, perro.y, perro.scale, perro.color);
+            drawSprite(&perro.sprite);
         EndTextureMode();
 
         BeginDrawing();

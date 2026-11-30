@@ -2,15 +2,14 @@
 #define DOG_H
 
 #include "raylib.h"
+#include "sprite.h"
 
 typedef struct {
-    int x;
-    int y;
-    int scale;
-    Color color;
-    const int (*sprite)[16];
+    Sprite sprite;
+    int hunger;
+    int energy;
 } Dog;
 
-void initDog(Dog *d, int x, int y, int scale, Color color);
+void initDog(Dog *d, int x, int y, Color color);
 
 #endif
