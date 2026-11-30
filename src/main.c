@@ -1,9 +1,8 @@
 #include "raylib.h"
 #include "sprite.h"
 #include "dog.h"
-#include <math.h>
 
-#define VIRTUAL_WIDTH  640
+#define VIRTUAL_WIDTH  800
 #define VIRTUAL_HEIGHT 360
 
 int main(void) {
@@ -27,7 +26,7 @@ int main(void) {
     while (!WindowShouldClose()) {
         float scaleX = (float)GetScreenWidth() / VIRTUAL_WIDTH;
         float scaleY = (float)GetScreenHeight() / VIRTUAL_HEIGHT;
-        float scale = fminf(scaleX, scaleY);
+        float scale = (scaleX < scaleY) ? scaleX : scaleY;
 
         int renderWidth  = (int)(VIRTUAL_WIDTH * scale);
         int renderHeight = (int)(VIRTUAL_HEIGHT * scale);
