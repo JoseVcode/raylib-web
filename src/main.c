@@ -1,5 +1,4 @@
 #include "raylib.h"
-#include "sprite.h"
 #include "dog.h"
 
 #define VIRTUAL_WIDTH  800
@@ -38,13 +37,13 @@ int main(void) {
             (rawMouse.y - offsetY) / scale
         };
 
-        if(isSpriteClicked(perro.sprite.pos, virtualMouse)) {
-            perro.sprite.pos.x += 10;
+        if(isEntityClicked(&perro.entity, virtualMouse)) {
+            perro.entity.pos.x += 10;
         }
 
         BeginTextureMode(target);
             ClearBackground(fondoLCD);
-            drawSprite(&perro.sprite);
+            drawEntity(&perro.entity);
         EndTextureMode();
 
         BeginDrawing();

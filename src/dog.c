@@ -20,8 +20,8 @@ static const SpritePixels spriteInitial = {
 };
 
 void initDog(Dog *d, int x, int y, Color color) {
-    d->sprite.pos.x = x;
-    d->sprite.pos.y = y;
-    d->sprite.color = color;
-    d->sprite.pixels = &spriteInitial;
+    d->entity.pos.x = x;
+    d->entity.pos.y = y;
+    d->entity.sprite.color = color;
+    d->entity.sprite.pixels = &spriteInitial;
 }

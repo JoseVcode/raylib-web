@@ -2,10 +2,10 @@
 #define DOG_H
 
 #include "raylib.h"
-#include "sprite.h"
+#include "entity.h"
 
 typedef struct {
-    Sprite sprite;
+    Entity entity;
     int hunger;
     int energy;
 } Dog;
