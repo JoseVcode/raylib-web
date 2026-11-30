@@ -38,6 +38,7 @@ push:
 
 deploy: all
 	rm -rf /tmp/gh-pages-deploy
+	git worktree prune
 	git worktree add --detach /tmp/gh-pages-deploy
-	cd /tmp/gh-pages-deploy && git checkout --orphan gh-pages && git rm -rf . && cp -r $(CURDIR)/$(OUT_DIR)/* . && git add . && git commit -m "Deploy web" && git push -f origin gh-pages
+	cd /tmp/gh-pages-deploy && git checkout -B gh-pages && git rm -rf . && cp -r $(CURDIR)/$(OUT_DIR)/* . && git add . && git commit -m "Deploy web" && git push -f origin gh-pages
 	git worktree remove --force /tmp/gh-pages-deploy
