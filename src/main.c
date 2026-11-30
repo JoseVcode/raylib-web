@@ -32,6 +32,16 @@ int main(void) {
         int offsetX = (GetScreenWidth() - renderWidth) / 2;
         int offsetY = (GetScreenHeight() - renderHeight) / 2;
 
+        Vector2 rawMouse = GetMousePosition();
+        Vector2 virtualMouse = {
+            (rawMouse.x - offsetX) / scale,
+            (rawMouse.y - offsetY) / scale
+        };
+
+        if(isSpriteClicked(perro.sprite.pos, virtualMouse)) {
+            perro.sprite.pos.x += 10;
+        }
+
         BeginTextureMode(target);
             ClearBackground(fondoLCD);
             drawSprite(&perro.sprite);
